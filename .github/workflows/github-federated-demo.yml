@@ -1,0 +1,22 @@
+name: GitHub Federated Demo
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log into Azure using OIDC
+        uses: azure/login@v2
+        with:
+          client-id: efa49fd1-5347-4ce1-b91d-cf1864d5d014
+          tenant-id: 199a4a89-6d01-47e4-b87b-1f4d475c9bd3
+          subscription-id: 98a56445-d73a-4686-8bf7-60fd1adc39b5
+
+      - name: Validate Azure login
+        run: az account show
